@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Isabela, com amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a0a0a;
+            color: #f5e6e0;
+            font-family: 'Lora', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 24px 100px;
+            text-align: center;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 80px 0 60px;
+        }
+
+        .heart-icon {
+            font-size: 48px;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 24px 0;
+            background: linear-gradient(135deg, #f5e6e0, #e8a0bf, #f5c6d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: #c9a0a0;
+            margin-top: 8px;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 50px 0;
+            color: #e8a0bf;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e8a0bf, transparent);
+        }
+
+        /* Love letter sections */
+        .letter-section {
+            margin: 40px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .letter-section:nth-child(1) { animation-delay: 0.3s; }
+        .letter-section:nth-child(2) { animation-delay: 0.6s; }
+        .letter-section:nth-child(3) { animation-delay: 0.9s; }
+        .letter-section:nth-child(4) { animation-delay: 1.2s; }
+        .letter-section:nth-child(5) { animation-delay: 1.5s; }
+        .letter-section:nth-child(6) { animation-delay: 1.8s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-section h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: #e8a0bf;
+            margin-bottom: 16px;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .letter-section p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #d4b8b8;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* Quote highlight */
+        .quote {
+            position: relative;
+            padding: 32px;
+            margin: 60px 0;
+            border-left: 3px solid #e8a0bf;
+            background: rgba(232, 160, 191, 0.05);
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+        }
+
+        .quote p {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #f5c6d0;
+        }
+
+        /* Reasons list */
+        .reasons {
+            text-align: left;
+            max-width: 480px;
+            margin: 30px auto;
+        }
+
+        .reasons li {
+            list-style: none;
+            padding: 10px 0;
+            font-size: 1.05rem;
+            color: #d4b8b8;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .reasons li::before {
+            content: '\2764';
+            position: absolute;
+            left: 0;
+            color: #e8a0bf;
+            font-size: 0.8rem;
+        }
+
+        /* Final message */
+        .final {
+            margin-top: 80px;
+            padding: 40px 0;
+        }
+
+        .final .big-heart {
+            font-size: 80px;
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .final h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            background: linear-gradient(135deg, #f5e6e0, #e8a0bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 24px 0 16px;
+        }
+
+        .final p {
+            color: #c9a0a0;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #e8a0bf;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding: 24px;
+            text-align: center;
+            color: #5a3a3a;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="heart-icon">&#10084;</div>
+            <h1>Para Isabela</h1>
+            <p class="subtitle">Uma carta de amor em pixels</p>
+        </section>
+
+        <div class="divider">&#10084;</div>
+
+        <!-- Letter content -->
+        <div class="letter-content">
+
+            <section class="letter-section">
+                <h2>Isabela...</h2>
+                <p>
+                    Existem coisas que as palavras nunca vao conseguir expressar por completo.
+                    O que eu sinto por voce e uma delas. Mas mesmo assim, eu tento &mdash;
+                    porque voce merece ouvir todos os dias o quanto e amada.
+                </p>
+            </section>
+
+            <section class="letter-section">
+                <div class="quote">
+                    <p>
+                        "Voce e a melhor parte dos meus dias.
+                        O motivo do meu sorriso mais sincero.
+                        A paz que eu encontro no meio do caos."
+                    </p>
+                </div>
+            </section>
+
+            <section class="letter-section">
+                <h2>O que eu amo em voce</h2>
+                <ul class="reasons">
+                    <li>O seu sorriso, que ilumina qualquer momento</li>
+                    <li>O seu jeito de me fazer sentir em casa, nao importa onde</li>
+                    <li>A forca que voce tem, mesmo quando acha que nao tem</li>
+                    <li>O carinho nos pequenos gestos do dia a dia</li>
+                    <li>Como voce me faz querer ser uma pessoa melhor</li>
+                    <li>A forma como voce ama &mdash; de verdade, por inteiro</li>
+                </ul>
+            </section>
+
+            <section class="letter-section">
+                <h2>Voce e...</h2>
+                <p>
+                    Minha companheira. Minha melhor amiga. Minha pessoa favorita.
+                    Cada dia ao seu lado e um presente que eu nunca vou deixar de valorizar.
+                    Obrigado por escolher caminhar comigo.
+                </p>
+            </section>
+
+            <section class="letter-section">
+                <div class="quote">
+                    <p>
+                        "Se eu pudesse escolher de novo, mil vezes,
+                        em todas elas eu escolheria voce."
+                    </p>
+                </div>
+            </section>
+
+            <section class="letter-section">
+                <p>
+                    Nao importa o que aconteca, eu quero que voce saiba:
+                    voce e amada. Profundamente. Incondicionalmente. Sempre.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- Final -->
+        <section class="final">
+            <div class="big-heart">&#10084;</div>
+            <h2>Eu te amo, Isabela.</h2>
+            <p>Hoje, amanha e todos os dias que vierem.</p>
+            <div class="signature">
+                Com todo o meu amor,<br>
+                Edie
+            </div>
+        </section>
+
+        <footer>
+            feito com &#10084; para a pessoa mais especial do mundo
+        </footer>
+
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsBg = document.getElementById('heartsBg');
+        const heartSymbols = ['\u2764', '\u2665', '\u2763'];
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.className = 'heart-float';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.color = `hsl(${340 + Math.random() * 20}, ${60 + Math.random() * 30}%, ${60 + Math.random() * 20}%)`;
+            heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsBg.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 18000);
+        }
+
+        // Initial batch
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+
+        // Continuous hearts
+        setInterval(createHeart, 1500);
+    </script>
+
+</body>
+</html>
